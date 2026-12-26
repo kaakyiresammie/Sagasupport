@@ -388,7 +388,7 @@ nav.d a{white-space:nowrap}@media(min-width:861px) and (max-width:1120px){nav.d{
 <ol class="flow"><li><i>1</i><div><b>Invest</b><span>You choose the amount: GH₵5,000 is the minimum, and you can invest more. Terms are 6 or 12 months.</span></div></li><li><i>2</i><div><b>Earn</b><span>15% per annum on 6 months, 30% per annum on 12 months, prorated to your term.</span></div></li><li><i>3</i><div><b>Receive</b><span>Your capital plus the projected return at maturity, as set out in your investment agreement.</span></div></li></ol>
 <div class="warn">Figures are projections based on the stated annual rates and term. They are not a promise or guarantee of return. Review the investment agreement, risks, fees and withdrawal conditions before committing funds.</div></div>
 <div class="cardw"><h3>Estimate your return</h3>
-<label for="iamt">Investment amount (GH₵)</label><input id="iamt" type="number" inputmode="decimal" min="5000" value="10000"><input id="isl" type="range" min="5000" max="100000" step="500" value="10000" aria-label="Investment amount slider"><div class="small" id="imin">Minimum investment: GH₵5,000. You can invest any amount above it. Type a larger figure if it is above the slider.</div>
+<label for="iamt">Investment amount (GH₵)</label><input id="iamt" type="number" inputmode="decimal" min="5000" value="5000"><input id="isl" type="range" min="5000" max="100000" step="500" value="5000" aria-label="Investment amount slider"><div class="small" id="imin">Minimum investment: GH₵5,000. You can invest any amount above it. Type a larger figure if it is above the slider.</div>
 <label>Investment term</label><div class="seg" role="group" aria-label="Investment term"><button type="button" data-t="6" aria-pressed="true">6 months<small>15% per annum</small></button><button type="button" data-t="12" aria-pressed="false">12 months<small>30% per annum</small></button></div>
 <div class="bars" id="ibars" aria-hidden="true"></div><div class="bpts"><span>Month 1</span><span id="ibm">Month 6</span></div>
 <div class="mat" id="ires" aria-live="polite"></div>
@@ -470,7 +470,7 @@ function invMsg(c,n,p){return ['Hello Saga Support Service,','','I would like to
 const rows=a=>a.map(x=>`<div class="r ${x[2]?'big':''}"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('');
 let TERM=6;
 function updInv(src){
-  const sl=$('#isl'),inp=$('#iamt');if(src==='sl')inp.value=sl.value;else sl.value=Math.min(100000,Math.max(5000,Number(inp.value)||10000));
+  const sl=$('#isl'),inp=$('#iamt');if(src==='sl')inp.value=sl.value;else sl.value=Math.min(100000,Math.max(5000,Number(inp.value)||5000));
   const a=Number(inp.value),c=invCalc(a,TERM),n=$('#in').value.trim(),p=$('#ip').value.trim();
   $('#imin').style.color=a&&a<5000?'#B42318':'';
   const bars=$('#ibars');$('#ibm').textContent='Month '+TERM;
@@ -500,7 +500,7 @@ function updLoan(){
 ['cp'].forEach(i=>$('#'+i).addEventListener('change',()=>{fillPeriods();updLoan()}));
 $('#cs').addEventListener('input',()=>{$('#ca').value=$('#cs').value;updLoan()});$('#ca').addEventListener('input',()=>{const v=Number($('#ca').value);if(v>0&&!$('#cs').disabled)$('#cs').value=Math.min(Number($('#cs').max),v)});
 ['ca','cm','cn','cph'].forEach(i=>{$('#'+i).addEventListener('input',updLoan);$('#'+i).addEventListener('change',updLoan)});
-document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{$('#cp').value=b.dataset.calc;fillPeriods();updLoan();$('#calculator').scrollIntoView();setTimeout(()=>$('#ca').focus({preventScroll:true}),400)}));
+document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{$('#cp').value=b.dataset.calc;fillPeriods();updLoan();$('#calculator').scrollIntoView()}));
 const GEN={salary:'Salary Support',business:'Business Support',gadget:'Gadget Pre-Finance'};
 document.querySelectorAll('[data-enq]').forEach(a=>{const k=a.dataset.enq;
   a.href=link(k==='invest'?'Hello Saga Support Service,\n\nI would like to enquire about *Investment Capital*.\n\nPlease share:\n• The minimum amount (I understand it is GH₵5,000) and whether I can invest a larger amount\n• The 6-month (15% p.a.) and 12-month (30% p.a.) options\n• The investment agreement and next steps\n\nEnquiry ref: '+ref:'Hello Saga Support Service,\n\nI would like to enquire about *'+GEN[k]+'*.\n\nPlease share:\n• The requirements and eligibility\n• The documents I need\n• The next steps\n\nEnquiry ref: '+ref)});
@@ -581,7 +581,7 @@ document.querySelectorAll('.prod').forEach(c=>{const k=c.id.replace('p-',''),d=D
  +'<div class="bka"><button type="button" class="btn ghost sm" data-flip>\u2190 Back</button>'+calc+'<a class="btn teal sm" data-benq target="_blank" rel="noopener" href="#">Enquire \u2197</a></div></div></div>';
  c.querySelector('.fi').insertAdjacentHTML('beforeend',back);
  const eq=c.querySelector('[data-benq]');eq.href=c.querySelector('.front [data-enq]').href;
- const bc=c.querySelector('[data-bcalc]');if(bc)bc.addEventListener('click',()=>{$('#cp').value=k;fillPeriods();updLoan();$('#calculator').scrollIntoView();setTimeout(()=>$('#ca').focus({preventScroll:true}),400)});
+ const bc=c.querySelector('[data-bcalc]');if(bc)bc.addEventListener('click',()=>{$('#cp').value=k;fillPeriods();updLoan();$('#calculator').scrollIntoView()});
  c.querySelectorAll('[data-flip]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleFlip(c)}));
  let pd=null;c.addEventListener('pointerdown',e=>{pd={t:Date.now(),x:e.clientX,y:e.clientY}});
  c.addEventListener('click',e=>{if(e.target.closest('a,button,input,select'))return;const sel=window.getSelection&&String(window.getSelection());if(sel)return;const q=pd;pd=null;if(!q||Date.now()-q.t>300||Math.hypot(e.clientX-q.x,e.clientY-q.y)>10)return;toggleFlip(c)});
