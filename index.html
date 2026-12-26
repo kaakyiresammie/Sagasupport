@@ -443,7 +443,7 @@ const FORMS={new:'',existing:'',investor:''}; // paste your SurveyHeart form lin
 const $=s=>document.querySelector(s);
 const gh=n=>'GH₵'+Number(n).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const ref='SG-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(16).slice(2,6).toUpperCase();
-const PHR='[[REF]]';const SITE='https://kaakyiresammie.github.io/Sagasupport/';const prodOf=t=>/\*Salary Support\*/.test(t)?'salary':/\*Business Support\*/.test(t)?'business':/\*Gadget Pre-Finance\*/.test(t)?'gadget':/\*invest\*|\*Investment Capital\*/.test(t)?'invest':'';const link=t=>{const b=t.replace(/\n*Enquiry ref: .*$/,''),k=prodOf(b);return 'https://wa.me/'+WA+'?text='+encodeURIComponent(PHR+'\n\n'+b+(k?'\n\n*Product page:* '+SITE+k+'.html':''))}
+const PHR='[[REF]]';const SITE='https://kaakyiresammie.github.io/Sagasupport/';const prodOf=t=>/\*Salary Support\*/.test(t)?'salary':/\*Business Support\*/.test(t)?'business':/\*Gadget Pre-Finance\*/.test(t)?'gadget':/\*invest\*|\*Investment Capital\*/.test(t)?'invest':'';const link=t=>{const b=t.replace(/\n*Enquiry ref: .*$/,''),k=prodOf(b);return 'https://wa.me/'+WA+'?text='+encodeURIComponent(k?b+'\n\nAny other enquiry? Type here:\n\n\n\n'+PHR+'\nProduct page: '+SITE+k+'.html':PHR+'\n\n'+b)}
 const who=(n,p)=>(n?'\nName: '+n:'')+(p?'\nPhone: '+p:'');
 const PROD={salary:{n:'Salary Support',max:5000,type:'loan'},business:{n:'Business Support',max:5000,type:'loan'},gadget:{n:'Gadget Pre-Finance',max:6000,type:'gadget'}};
 const RATE={1:12,2:20,3:24,4:28};
