@@ -579,7 +579,8 @@ document.querySelectorAll('.prod').forEach(c=>{const k=c.id.replace('p-',''),d=D
  const eq=c.querySelector('[data-benq]');eq.href=c.querySelector('.front [data-enq]').href;
  const bc=c.querySelector('[data-bcalc]');if(bc)bc.addEventListener('click',()=>{$('#cp').value=k;fillPeriods();updLoan();$('#calculator').scrollIntoView();setTimeout(()=>$('#ca').focus({preventScroll:true}),400)});
  c.querySelectorAll('[data-flip]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleFlip(c)}));
- c.addEventListener('click',e=>{if(e.target.closest('a,button,input,select'))return;toggleFlip(c)});
+ let pd=null;c.addEventListener('pointerdown',e=>{pd={t:Date.now(),x:e.clientX,y:e.clientY}});
+ c.addEventListener('click',e=>{if(e.target.closest('a,button,input,select'))return;const sel=window.getSelection&&String(window.getSelection());if(sel)return;const q=pd;pd=null;if(!q||Date.now()-q.t>300||Math.hypot(e.clientX-q.x,e.clientY-q.y)>10)return;toggleFlip(c)});
 });
 if('IntersectionObserver' in window){const fo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)unflip(e.target)}),{threshold:0});document.querySelectorAll('.prod').forEach(c=>fo.observe(c))}
 
