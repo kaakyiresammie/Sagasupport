@@ -283,6 +283,6 @@ const PH=['your payday gap','your business stock','your next gadget','your growi
 if(!RM)setInterval(()=>{rt.classList.add('out');setTimeout(()=>{pi=(pi+1)%PH.length;rt.textContent=PH[pi];rt.classList.remove('out')},350)},2600);
 if(!RM)document.querySelectorAll('[data-count]').forEach(el=>{const to=Number(el.dataset.count);let t0=null;const step=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-GH');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 
-if(matchMedia&&matchMedia('(hover:hover) and (min-width:861px)').matches&&!RM)document.querySelectorAll('.prod').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-6px)'});c.addEventListener('mouseleave',()=>c.style.transform='')});
+if(window.matchMedia&&matchMedia('(hover:hover) and (min-width:861px)').matches&&!RM)document.querySelectorAll('.prod').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-6px)'});c.addEventListener('mouseleave',()=>c.style.transform='')});
 updInv();updLoan();
 </script></body></html>
