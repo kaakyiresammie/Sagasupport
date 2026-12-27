@@ -493,7 +493,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 <a class="fab" id="fab" target="_blank" rel="noopener" href="#" aria-label="Chat on WhatsApp">💬 Chat on WhatsApp</a>
 <script>
 const WA='233553101359';
-const FORMS={new:'https://surveyheart.com/form/69593d3631fccd4a51aa759d',existing:'https://surveyheart.com/form/69593d3631fccd4a51aa759d',investor:'https://surveyheart.com/form/69593d3631fccd4a51aa759d'}; // paste your SurveyHeart form links here
+const FORMS={new:'https://surveyheart.com/form/69593d3631fccd4a51aa759d',existing:'https://surveyheart.com/form/6a1ecf0f232308702926443c',investor:'https://surveyheart.com/form/69595d18ee61c0f2f2b106de'}; // paste your SurveyHeart form links here
 const $=s=>document.querySelector(s);
 const gh=n=>'GH₵'+Number(n).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const ref='SG-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(16).slice(2,6).toUpperCase();
@@ -584,15 +584,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https:/
  a.href=base.replace(encodeURIComponent(PHR),encodeURIComponent(refLine(topicOf(txt))))},true);
 })();
 
-(function(){const am=$('#am');let build=null,last=null;
-function setLinks(){am.querySelectorAll('[data-at]').forEach(a=>{const t=a.dataset.at;delete a.dataset.h0;a.href=FORMS[t]||link(build(t))})}
-function openAm(sum,b,from){build=b;last=from;$('#ams').textContent=sum;setLinks();am.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>am.classList.add('on'));$('#amx').focus({preventScroll:true})}
+(function(){const am=$('#am');let build=null,last=null,inv=false;
+function setLinks(){am.querySelectorAll('[data-at]').forEach(a=>{const t=a.dataset.at;delete a.dataset.h0;a.href=(inv?FORMS.investor:FORMS[t])||link(build(t))})}
+function openAm(sum,b,from,isInv){inv=!!isInv;build=b;last=from;$('#ams').textContent=sum;setLinks();am.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>am.classList.add('on'));$('#amx').focus({preventScroll:true})}
 function closeAm(){am.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{am.hidden=true},250);if(last)try{last.focus({preventScroll:true})}catch(e){}}
 const who=t=>t==='new'?'a new':'an existing';
 $('#cenq').addEventListener('click',e=>{const q=LASTC;if(!q||e.currentTarget.getAttribute('aria-disabled')==='true')return;const{c,n,ph}=q;
  openAm(PROD[c.p].n+' \u00b7 '+gh(c.amt)+' \u00b7 '+c.m+' month'+(c.m>1?'s':''),t=>loanMsg(c,n,ph).replace('I would like to enquire about *'+PROD[c.p].n+'*.','I would like to apply for *'+PROD[c.p].n+'* as '+who(t)+' customer.').replace('Please confirm the requirements and next steps.','Please confirm the next steps for my application.'),e.currentTarget)});
 $('#iinv').addEventListener('click',e=>{const q=LASTI;if(!q||e.currentTarget.getAttribute('aria-disabled')==='true')return;const{c,n,p}=q;
- openAm('Investment \u00b7 '+gh(c.a)+' \u00b7 '+c.t+' months',t=>invMsg(c,n,p).replace('I would like to *invest* with Saga and request the investment agreement.','I would like to apply to *invest* with Saga as '+who(t)+' customer and request the investment agreement.'),e.currentTarget)});
+ openAm('Investment \u00b7 '+gh(c.a)+' \u00b7 '+c.t+' months',t=>invMsg(c,n,p).replace('I would like to *invest* with Saga and request the investment agreement.','I would like to apply to *invest* with Saga as '+who(t)+' customer and request the investment agreement.'),e.currentTarget,true)});
 $('#amx').addEventListener('click',closeAm);am.addEventListener('click',e=>{if(e.target===am)closeAm()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!am.hidden)closeAm()});
 am.querySelectorAll('[data-at]').forEach(a=>a.addEventListener('click',()=>setTimeout(closeAm,200)));
 })();
